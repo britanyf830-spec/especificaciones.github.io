@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belleza de la Naturaleza</title>
+    <style>
+        :root {
+            --verde-oscuro: #1b4332;
+            --verde-medio: #2d6a4f;
+            --verde-claro: #95d5b2;
+            --blanco: #ffffff;
+            --negro: #0a0a0a;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Verdana';
+            background: var(--blanco);
+            color: var(--negro);
+            transition: background 0.5s, color 0.5s;
+        }
+
+        /* Modo oscuro */
+        body.dark {
+            background: #111;
+            color: #e8e8e8;
+        }
+
+        /* Header Parallax */
+        header {
+            height: 70vh;
+            background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 4rem;
+            color: white;
+            text-shadow: 0 0 20px rgba(0,0,0,0.7);
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            padding: 50px 12%;
+            line-height: 1.7;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+        }
+
+        /* Cards */
+        .card-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .card {
+            width: 290px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+            transition: transform 0.4s, box-shadow 0.4s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            padding: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* Modal (ventana emergente) */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            width: 80%;
+            max-width: 600px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+            animation: aparecer 0.4s ease;
+        }
+
+        body.dark .modal-content {
+            background: #222;
+            color: white;
+        }
+
+        @keyframes aparecer {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .cerrar {
+            float: right;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* Botón modo oscuro */
+        #modo {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--verde-medio);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+            transition: background 0.3s;
+        }
+
+        #modo:hover {
+            background: var(--verde-oscuro);
+        }
+
+        footer {
+            background: var(--verde-oscuro);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>La Magia de la Naturaleza</h1>
+</header>
+
+<section>
+    <h2>🌎 La naturaleza nos habla</h2>
+    <p style="text-align: center; max-width: 800px; margin: auto;">
+        La naturaleza es una obra maestra viva. Sus colores, sonidos y formas nos recuerdan 
+        que somos parte de algo más grande. Cada bosque, cada ola y cada montaña guarda una 
+        historia escrita por el tiempo.
+    </p>
+</section>
+
+<section>
+    <h2>🍃 Paisajes increíbles</h2>
+    <div class="card-container">
+        <div class="card" onclick="mostrarInfo('bosques')">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470" alt="Bosque">
+            <h3>Bosques</h3>
+        </div>
+
+        <div class="card" onclick="mostrarInfo('montanas')">
+            <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429" alt="Montañas">
+            <h3>Montañas</h3>
+        </div>
+
+        <div class="card" onclick="mostrarInfo('oceanos')">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="Océano">
+            <h3>Océanos</h3>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2025 - Página dedicada a la belleza de la naturaleza 🌿
+</footer>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <span class="cerrar" onclick="cerrarModal()">✖</span>
+        <h2 id="titulo"></h2>
+        <p id="descripcion"></p>
+    </div>
+</div>
+
+<!-- Botón modo oscuro -->
+<button id="modo">🌙</button>
+
+<script>
+    const botonModo = document.getElementById("modo");
+
+    botonModo.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        botonModo.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+    });
+
+    function mostrarInfo(tipo) {
+        const titulo = document.getElementById("titulo");
+        const descripcion = document.getElementById("descripcion");
+        const modal = document.getElementById("modal");
+
+        if (tipo === "bosques") {
+            titulo.textContent = "Bosques";
+            descripcion.textContent = "Los bosques son el hogar del 80% de la biodiversidad terrestre. Actúan como pulmones del planeta, produciendo oxígeno, regulando el clima y proporcionando refugio a millones de especies.";
+        }
+
+        if (tipo === "montanas") {
+            titulo.textContent = "Montañas";
+            descripcion.textContent = "Las montañas representan fuerza y estabilidad. Son fundamentales para el ciclo del agua, albergan ecosistemas únicos y son fuentes esenciales de minerales y biodiversidad.";
+        }
+
+        if (tipo === "oceanos") {
+            titulo.textContent = "Océanos";
+            descripcion.textContent = "Los océanos cubren más del 70% del planeta. Producen más del 50% del oxígeno que respiramos y regulan la temperatura global. Son el ecosistema más grande de la Tierra.";
+        }
+
+        modal.style.display = "flex";
+    }
+
+    function cerrarModal() {
+        document.getElementById("modal").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
